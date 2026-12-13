@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the software and the associated Fractal and Fractional article."
+type: software
+title: "FOSCA: Fractional-Order Memory and Elite-Center-Guided Sine-Cosine Optimization for Feature Selection"
+authors:
+  - family-names: Xie
+    given-names: Yuhang
+    orcid: "https://orcid.org/0009-0002-7792-1142"
+repository-code: "https://github.com/xieeix-code/FOSCA"
+url: "https://github.com/xieeix-code/FOSCA"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Fractional-Order Memory and Elite-Center-Guided Sine-Cosine Optimization for Feature Selection"
+  authors:
+    - family-names: Xie
+      given-names: Yuhang
+      orcid: "https://orcid.org/0009-0002-7792-1142"
+    - family-names: Li
+      given-names: Wei
+      orcid: "https://orcid.org/0009-0007-1011-5097"
+    - family-names: Qin
+      given-names: Bin
+    - family-names: Xu
+      given-names: Kai
+    - family-names: Gao
+      given-names: Shang
+      orcid: "https://orcid.org/0000-0001-5750-1680"
+  journal: "Fractal and Fractional"
+  volume: 10
+  issue: 8
+  start: 526
+  year: 2026
+  doi: "10.3390/fractalfract10080526"
+  url: "https://www.mdpi.com/2504-3110/10/8/526"
