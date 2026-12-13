@@ -1,20 +1,40 @@
-function [Destination_fitness, Destination_position, Convergence_curve] = FOSCA2_FE(N, MaxFE, lb, ub, dim, fobj, opts)
-% FOSCA2_FE
-% Fractional elite-memory SCA with real function-evaluation counting.
+function [Destination_fitness, Destination_position, Convergence_curve] = FOSCA_FE(N, MaxFE, lb, ub, dim, fobj, opts)
+% FOSCA_FE Fractional-Order Memory and Elite-Center-Guided Sine Cosine Algorithm.
 %
-% Main changes from FOSCA_GPT1:
-% 1) Use deterministic wrapper evaluation instead of stochastic transfer inside the optimizer.
-% 2) Use an unnormalized short-memory fractional term to provide mild damping and sparsity pressure.
-% 3) Replace single-best guidance with a dynamic elite-center guide in the early stage and gbest guidance in the late stage.
-% 4) Use a faster-decaying r1 schedule to reduce late-stage oscillation.
+% Official core optimizer accompanying:
+%   Y. Xie, W. Li, B. Qin, K. Xu, and S. Gao, "Fractional-Order Memory and
+%   Elite-Center-Guided Sine-Cosine Optimization for Feature Selection,"
+%   Fractal and Fractional, vol. 10, no. 8, art. 526, 2026.
+%   DOI: 10.3390/fractalfract10080526
 %
-% Interface:
-%   [bestFitness,bestPosition,curve] = FOSCA2_FE(N,MaxFE,lb,ub,dim,fobj,opts)
+% Syntax:
+%   [bestFitness, bestPosition, curve] = FOSCA_FE(N, MaxFE, lb, ub, dim, fobj)
+%   [bestFitness, bestPosition, curve] = FOSCA_FE(N, MaxFE, lb, ub, dim, fobj, opts)
+%
+% Inputs:
+%   N     - Population size (positive integer).
+%   MaxFE - Maximum number of real function evaluations (positive integer).
+%   lb    - Lower bound (scalar or 1 x dim vector).
+%   ub    - Upper bound (scalar or 1 x dim vector).
+%   dim   - Problem dimensionality (positive integer).
+%   fobj  - Objective function handle accepting a 1 x dim row vector and
+%           returning a scalar fitness value to minimize.
+%   opts  - Optional scalar struct with fields:
+%             .alpha          Fractional order in [0.05, 0.99] (default: 0.82).
+%             .useGreedy      Enable greedy individual acceptance (default: true).
+%             .useEliteCenter Enable dynamic elite-center guidance (default: true).
+%
+% Outputs:
+%   Destination_fitness  - Best fitness value found within MaxFE evaluations.
+%   Destination_position - Continuous decision vector (1 x dim) attaining
+%                          Destination_fitness.
+%   Convergence_curve    - Row vector (1 x MaxFE) recording best-so-far
+%                          fitness after each function evaluation.
 %
 % Notes:
-% - Each call to fobj(.) counts as one FE.
-% - Convergence_curve(k) records the best-so-far fitness after the k-th FE.
-% - Destination_position is continuous; the FS wrapper converts it to a binary subset.
+%   - Each call to fobj(.) counts as exactly one function evaluation (FE).
+%   - Core update equations, RNG draw order, and boundary clamping are
+%     numerically identical to the archived main version (FOSCA2_FE.m).
 
     if nargin < 7 || isempty(opts)
         opts = struct();
@@ -121,9 +141,7 @@ end
 
 
 function Guide = computeEliteGuide(X, fitness, gbest, tau)
-% Dynamic elite-center guide.
-% Early stage: multiple elite solutions provide diversity.
-% Late stage : the guide gradually collapses to gbest for exploitation.
+% Dynamic fitness-weighted elite-center guide contracting smoothly toward gbest.
 
     N = size(X, 1);
     [~, order] = sort(fitness, 'ascend');
@@ -169,7 +187,7 @@ function b = expandBound(v, dim)
     else
         b = reshape(v, 1, []);
         if numel(b) ~= dim
-            error('The bound vector length must be equal to dim.');
+            error('FOSCA:InvalidBounds', 'The bound vector length must be equal to dim.');
         end
     end
 end

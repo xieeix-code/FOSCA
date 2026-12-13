@@ -1,128 +1,68 @@
 # FOSCA
 
-Official MATLAB implementation of **Fractional-Order Memory and Elite-Center-Guided Sine–Cosine Optimization for Feature Selection**.
+Official MATLAB implementation of **FOSCA (Fractional-Order Memory and Elite-Center-Guided Sine–Cosine Optimization for Feature Selection)** accompanying the *Fractal and Fractional* article:
 
-FOSCA is a wrapper-based feature-selection method designed for a fixed function-evaluation budget. It keeps the KNN evaluator and binary threshold fixed while improving the internal search dynamics of the sine cosine algorithm through:
+> Yuhang Xie, Wei Li, Bin Qin, Kai Xu, and Shang Gao, "Fractional-Order Memory and Elite-Center-Guided Sine–Cosine Optimization for Feature Selection," *Fractal and Fractional*, vol. 10, no. 8, art. 526, 2026. DOI: [10.3390/fractalfract10080526](https://doi.org/10.3390/fractalfract10080526)
 
-- short-memory fractional-order position reconstruction;
-- dynamic fitness-weighted elite-center guidance;
-- nonlinear search-factor decay; and
-- greedy candidate acceptance with exact function-evaluation counting.
+## Overview
 
-Paper: [Fractal and Fractional, 10(8), 526 (2026)](https://doi.org/10.3390/fractalfract10080526)
+FOSCA enhances the internal continuous search dynamics of the Sine Cosine Algorithm (SCA) for wrapper-based feature selection under an exact function-evaluation (FE) budget:
+
+- **Short-memory Grünwald–Letnikov fractional position reconstruction** using the current and two preceding states weighted by $(c_0, c_1, c_2)$ derived from fractional order $\alpha \in [0.05, 0.99]$ (default $\alpha = 0.82$).
+- **Dynamic fitness-weighted elite-center guidance** contracting the active elite set from $\max(1, \operatorname{round}(N/2))$ toward the incumbent global best via $\eta = \tau^{3/2}$.
+- **$\alpha$-coupled nonlinear amplitude decay** $r_1 = 2(1 - \tau)^{1/\alpha}$ suppressing late-stage discrete oscillation.
+- **Greedy individual acceptance** with deterministic thresholding ($x_j > 0.5$) and argmax empty-subset repair.
+
+## Repository Layout (Commit 1: Core & Standalone Demo)
+
+```text
+FOSCA/
+├── algorithms/
+│   ├── FOSCA_FE.m            # Core FE-budgeted FOSCA optimizer
+│   └── FS_FOSCA_wrapper.m    # 5-fold KNN wrapper (supports optional opts.alpha)
+├── helpers/
+│   └── initialization.m      # Clean-room uniform box initialization
+├── tests/
+│   └── verify_core.m         # Synthetic verification suite for core, wrapper, and demo
+├── setup.m                   # Path configuration helper
+├── demo.m                    # Zero-dependency synthetic feature-selection demo
+├── LICENSE                   # MIT License (Copyright (c) 2026 Yuhang Xie)
+├── .gitignore
+└── README.md
+```
 
 ## Requirements
 
-- MATLAB R2025b (the version used for this implementation)
-- Statistics and Machine Learning Toolbox
-- Parallel Computing Toolbox only for the batch experiment in `A_main.m`
+- **Core optimizer and `demo.m`**: base MATLAB (verified target: MATLAB R2025b on Windows); zero external datasets, third-party baselines, or toolboxes required.
+- **`FS_FOSCA_wrapper.m`**: requires **Statistics and Machine Learning Toolbox** (`cvpartition`, `fitcknn`).
 
-## Repository structure
+## Quick Start
 
-```text
-.
-├── A_main.m                         # Batch experiment driver
-├── FOSCA_FE.m                       # Core FOSCA optimizer
-├── FS_FOSCA_wrapper.m               # KNN wrapper and binary conversion
-├── 14DataSets/                      # Fourteen classification datasets
-└── helper function of main/
-    ├── runFSAlgorithm.m             # Algorithm dispatcher
-    ├── evaluateSubsetKNN.m          # Held-out test evaluation
-    ├── Breakpoint_protection.m      # Checkpoint saving
-    └── initialization.m             # Population initialization
-```
-
-## Before running
-
-MATLAB requires a file name to match its primary function name. Rename:
-
-```text
-FOSCA_FE.m          -> FOSCA2_FE.m
-FS_FOSCA_wrapper.m  -> FS_FOSCA2_wrapper.m
-```
-
-The names `FOSCA`, `FOSCA-2`, and `FOSCA2` in this repository refer to the same proposed algorithm.
-
-## Quick start
-
-Run the following from the repository root after applying the two file renames above:
+From the repository root in MATLAB:
 
 ```matlab
-addpath(genpath(pwd));
-rng(1);
+% 1. Add repository directories to MATLAB path
+setup
 
-T = readtable(fullfile('14DataSets', 'A_Vehicle.xlsx'));
-X = T{:, 1:end-1};
-Y = T{:, end};
-if iscell(Y) || isstring(Y) || ischar(Y)
-    Y = categorical(Y);
-end
+% 2. Run zero-dependency synthetic feature-selection demo
+demo
 
-outerCV = cvpartition(Y, 'HoldOut', 0.30);
-XTrain = X(training(outerCV), :);
-YTrain = Y(training(outerCV));
-
-[bestFitness, bestSubset, curve] = FS_FOSCA2_wrapper( ...
-    XTrain, YTrain, 30, 10000, 5, 5);
-
-fprintf('Best fitness: %.6f\n', bestFitness);
-fprintf('Selected features: %d / %d\n', sum(bestSubset), numel(bestSubset));
+% 3. Run core verification suite
+run(fullfile('tests', 'verify_core.m'))
 ```
 
-Arguments passed to `FS_FOSCA2_wrapper` are:
+## Wrapper Interface
 
-```text
-XTrain, YTrain, population size, maximum FEs, CV folds, KNN neighbors
+```matlab
+% Default fractional order (alpha = 0.82), backward-compatible 6-argument call
+[bestFitness, bestSubset, curve] = FS_FOSCA_wrapper(X_train, Y_train, 30, 10000, 5, 5);
+
+% Custom fractional order via optional 7th argument (valid range: [0.05, 0.99])
+opts = struct('alpha', 0.75);
+[bestFitness, bestSubset, curve] = FS_FOSCA_wrapper(X_train, Y_train, 30, 10000, 5, 5, opts);
 ```
 
-The outputs are the best wrapper fitness, a binary feature mask, and the best-so-far fitness after every function evaluation.
-
-## Fitness function
-
-Each candidate position is thresholded at `0.5` to obtain a feature mask. Empty masks are repaired by selecting the feature with the largest continuous coordinate. Candidate quality is then minimized as
-
-```text
-fitness = 0.99 * five-fold KNN misclassification error
-        + 0.01 * selected-feature ratio
-```
-
-KNN inputs are standardized before classification. Each objective call counts as one function evaluation.
-
-## Reproducing the paper-scale configuration
-
-In `A_main.m`:
-
-1. Change the dataset path to:
-
-   ```matlab
-   datasetPath = fullfile(pwd, '14DataSets');
-   ```
-
-2. Use the paper settings:
-
-   ```matlab
-   numRun  = 30;
-   PopSize = 30;
-   MaxFE   = 10000;
-   kFold   = 5;
-   kKNN    = 5;
-   algNames = {'FOSCA-2'};
-   targetDatasets = {};
-   ```
-
-3. Run `A_main.m`.
-
-Each spreadsheet stores samples by row, features in all columns except the last, and the class label in the last column.
-
-The included dispatcher also lists comparison and ablation methods used during development. Their wrapper files are not part of this minimal release; keep `algNames = {'FOSCA-2'}` unless those implementations are added separately.
-
-## Reproducibility notes
-
-- The paper used a fixed 70/30 train/test split, 30 independent optimization runs, population size 30, and 10,000 function evaluations.
-- `A_main.m` currently sets the random seed inside each optimization run. Set a seed before the outer `cvpartition` as well if the train/test split must be reproduced exactly.
-- The wrapper creates a new five-fold partition at each fitness call. This matches the evaluation regime used for the original comparisons but makes the fitness function stochastic.
-- The code uses five neighbors for KNN. This value was not explicitly reported in the paper text.
-- Runtime depends strongly on dataset dimensionality because every function evaluation performs five KNN fits.
+Wrapper fitness minimizes $0.99\,\mathrm{MCE}_{\mathrm{CV}} + 0.01\,\lvert S\rvert / D$ with standardized $K=5$ KNN ($K=5$ comes from the codebase; it was not listed explicitly in the paper text) and a fresh 5-fold `cvpartition` per objective call.
 
 ## Citation
 
@@ -131,12 +71,15 @@ The included dispatcher also lists comparison and ablation methods used during d
   author  = {Xie, Yuhang and Li, Wei and Qin, Bin and Xu, Kai and Gao, Shang},
   title   = {Fractional-Order Memory and Elite-Center-Guided Sine--Cosine Optimization for Feature Selection},
   journal = {Fractal and Fractional},
-  year    = {2026},
   volume  = {10},
   number  = {8},
   pages   = {526},
-  doi     = {10.3390/fractalfract10080526}
+  year    = {2026},
+  doi     = {10.3390/fractalfract10080526},
+  url     = {https://www.mdpi.com/2504-3110/10/8/526}
 }
 ```
 
-If you use this code, please cite the paper above.
+## License
+
+Original source code and documentation authored by Yuhang Xie are released under the **MIT License** (`Copyright (c) 2026 Yuhang Xie`); see [LICENSE](LICENSE).
