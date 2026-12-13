@@ -19,6 +19,28 @@ FOSCA extends the Sine–Cosine Algorithm (SCA) for wrapper-based feature select
 - **$\alpha$-coupled nonlinear decay schedule**: drives the search amplitude via $r_1(\tau, \alpha) = 2(1 - \tau)^{1/\alpha}$ where $\tau = \mathrm{FE} / \mathrm{FE}_{\max}$.
 - **Greedy individual acceptance and deterministic subset mapping**: retains improved candidate solutions per individual and maps continuous vectors to binary feature subsets via strict thresholding ($x_j > 0.5$) with argmax repair for empty subsets.
 
+## Main Experimental Results
+
+### Main Figures
+
+- **Graphical abstract** summarizing FOSCA pseudo-code, multi-metric radar charts, Friedman rankings, ablation gains, performance–sparsity Pareto fronts, Wilcoxon rank-sum outcomes, F1-score distributions, and normalized heatmaps across 14 datasets (`DS1`–`DS14`):
+
+<img src="figure/Graphical_Abstract.png" style="zoom:100%;" alt="Graphical_Abstract.png" />
+
+- **Runtime comparison heatmap and average runtime summary** across 14 datasets (`DS1`–`DS14`) for FOSCA, its ablation variants, and 15 baseline algorithms (FOSCA ranks 8th fastest with `1.53×` geometric mean relative time and `379.5` arithmetic mean runtime):
+
+<img src="figure/timearray_runtime_heatmap_average_combined.png" style="zoom:100%;" alt="timearray_runtime_heatmap_average_combined.png" />
+
+### Main Tables
+
+- **Table 2 — Classification accuracy comparison** of FOSCA and 15 baseline algorithms across `DS1`–`DS14`:
+
+<img src="figure/Table_02_p15.png" style="zoom:100%;" alt="Table_02_p15.png" />
+
+- **Table 3 — F1-score comparison** of FOSCA and 15 baseline algorithms across `DS1`–`DS14`:
+
+<img src="figure/Table_03_p15.png" style="zoom:100%;" alt="Table_03_p15.png" />
+
 ## Repository Layout
 
 Directories marked `(local only)` are listed in `.gitignore` and are neither tracked nor redistributed.
@@ -26,6 +48,7 @@ Directories marked `(local only)` are listed in `.gitignore` and are neither tra
 ```text
 FOSCA/
 ├── README.md, README_CN.md, FOSCA.png, CITATION.cff, LICENSE, THIRD_PARTY_NOTICES.md, .gitignore
+├── figure/                                   # Published paper figures & tables
 ├── setup.m                                   # Configure MATLAB search paths
 ├── demo.m                                    # Zero-dependency synthetic feature-selection demo
 ├── A_main.m                                  # Main experiment driver with split persistence & CSV export
@@ -144,7 +167,7 @@ addpath(fullfile(pwd, 'tests')), verify_fosca_release
 ## Reproducibility Scope
 
 - `A_main.m` introduces deterministic per-dataset outer split persistence (`splitSeed = 2026`, saved in `splitIdx`) and uses `kKNN = 5` (matching the original experimental code; not itemized separately in the article text).
-- Published historical tables and figures are not redistributed in this repository; fresh runs verify the standardized algorithmic and statistical pipeline rather than claiming digit-for-digit reproduction of archived historical runs.
+- Raw archived experimental MAT/CSV outputs from the published runs are not redistributed in this repository (published paper figures and tables are included under `figure/` for reference); fresh runs verify the standardized algorithmic and statistical pipeline rather than claiming digit-for-digit reproduction of archived historical runs.
 
 ## Verification Matrix
 

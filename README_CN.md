@@ -19,6 +19,28 @@ FOSCA 在显式函数评价次数（FE）预算下对正余弦算法（SCA）进
 - **$\alpha$ 耦合非线性衰减因子**：通过 $r_1(\tau, \alpha) = 2(1 - \tau)^{1/\alpha}$（其中 $\tau = \mathrm{FE} / \mathrm{FE}_{\max}$）控制搜索振幅衰减。
 - **个体贪婪接收与确定性子集映射**：仅在候选解适应度更优时更新个体，并通过严格阈值（$x_j > 0.5$）与空集最大值修复策略将连续解映射为二值特征子集。
 
+## 主要实验结果
+
+### 主图展示
+
+- **论文图形摘要（Graphical Abstract）**：汇总 FOSCA 伪代码、多指标雷达图、Friedman 排名、消融增益热图、性能–稀疏度帕累托前沿、Wilcoxon 秩和检验结果、F1 分数分布以及 14 个数据集（`DS1`–`DS14`）上的归一化综合热图：
+
+<img src="figure/Graphical_Abstract.png" style="zoom:100%;" alt="Graphical_Abstract.png" />
+
+- **运行时间对比热图与平均耗时汇总**：展示 FOSCA、消融变体与 15 种对比算法在 14 个数据集上的运行耗时（FOSCA 几何平均相对耗时 `1.53×`，算术平均耗时 `379.5`，在 20 个算法/变体中排第 8 快）：
+
+<img src="figure/timearray_runtime_heatmap_average_combined.png" style="zoom:100%;" alt="timearray_runtime_heatmap_average_combined.png" />
+
+### 主表展示
+
+- **Table 2 — 分类准确率（Accuracy）对比结果**（FOSCA 与 15 种对比算法在 `DS1`–`DS14` 上的均值与标准差）：
+
+<img src="figure/Table_02_p15.png" style="zoom:100%;" alt="Table_02_p15.png" />
+
+- **Table 3 — F1 分数（F1-score）对比结果**（FOSCA 与 15 种对比算法在 `DS1`–`DS14` 上的均值与标准差）：
+
+<img src="figure/Table_03_p15.png" style="zoom:100%;" alt="Table_03_p15.png" />
+
 ## 仓库结构
 
 标为`（仅本地）`的目录已加入 `.gitignore`，不随本仓库再分发，也不会被 Git 跟踪。
@@ -26,6 +48,7 @@ FOSCA 在显式函数评价次数（FE）预算下对正余弦算法（SCA）进
 ```text
 FOSCA/
 ├── README.md、README_CN.md、FOSCA.png、CITATION.cff、LICENSE、THIRD_PARTY_NOTICES.md、.gitignore
+├── figure/                                   # 正式论文图表截图
 ├── setup.m                                   # 配置 MATLAB 搜索路径
 ├── demo.m                                    # 零外部依赖合成数据特征选择演示
 ├── A_main.m                                  # 主实验驱动（含划分保存、跳过校验与 CSV 导出）
@@ -144,7 +167,7 @@ addpath(fullfile(pwd, 'tests')), verify_fosca_release
 ## 复现范围说明
 
 - `A_main.m` 新增的固定外部分区种子（`splitSeed = 2026`，随 `splitIdx` 持久化）属于复现实验增强设置；内外 KNN 邻居数 `kKNN = 5` 来自实验代码，定刊正文未单独列明。
-- 本仓库不预置历史论文结果文件；本地重新运行验证的是标准化算法与统计流程，不承诺重跑后与历史归档表格逐位一致。
+- 本仓库不预置历史论文原始运行 MAT/CSV 结果文件（正式论文图表截图存放于 `figure/` 供参考）；本地重新运行验证的是标准化算法与统计流程，不承诺重跑后与历史归档表格逐位一致。
 
 ## 实测验证矩阵
 
