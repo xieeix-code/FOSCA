@@ -6,6 +6,10 @@
 
 > Yuhang Xie, Wei Li, Bin Qin, Kai Xu, and Shang Gao, "Fractional-Order Memory and Elite-Center-Guided Sine–Cosine Optimization for Feature Selection," *Fractal and Fractional*, vol. 10, no. 8, art. 526, 2026. DOI: [10.3390/fractalfract10080526](https://doi.org/10.3390/fractalfract10080526)
 
+## 研究海报（Poster）
+
+<img src="FOSCA.png" style="zoom:100%;" alt="FOSCA.png" />
+
 ## 算法简介
 
 FOSCA 在显式函数评价次数（FE）预算下对正余弦算法（SCA）进行扩展，用于封装式特征选择，包含四项核心机制：
@@ -21,7 +25,7 @@ FOSCA 在显式函数评价次数（FE）预算下对正余弦算法（SCA）进
 
 ```text
 FOSCA/
-├── README.md、README_CN.md、CITATION.cff、LICENSE、THIRD_PARTY_NOTICES.md、.gitignore
+├── README.md、README_CN.md、FOSCA.png、CITATION.cff、LICENSE、THIRD_PARTY_NOTICES.md、.gitignore
 ├── setup.m                                   # 配置 MATLAB 搜索路径
 ├── demo.m                                    # 零外部依赖合成数据特征选择演示
 ├── A_main.m                                  # 主实验驱动（含划分保存、跳过校验与 CSV 导出）

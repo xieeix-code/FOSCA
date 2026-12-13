@@ -6,6 +6,10 @@ Official pure-MATLAB implementation and reproducibility toolkit for **FOSCA (Fra
 
 > Yuhang Xie, Wei Li, Bin Qin, Kai Xu, and Shang Gao, "Fractional-Order Memory and Elite-Center-Guided Sine–Cosine Optimization for Feature Selection," *Fractal and Fractional*, vol. 10, no. 8, art. 526, 2026. DOI: [10.3390/fractalfract10080526](https://doi.org/10.3390/fractalfract10080526)
 
+## Poster
+
+<img src="FOSCA.png" style="zoom:100%;" alt="FOSCA.png" />
+
 ## Overview
 
 FOSCA extends the Sine–Cosine Algorithm (SCA) for wrapper-based feature selection under an explicit function-evaluation (FE) budget through four coupled mechanisms:
@@ -21,7 +25,7 @@ Directories marked `(local only)` are listed in `.gitignore` and are neither tra
 
 ```text
 FOSCA/
-├── README.md, README_CN.md, CITATION.cff, LICENSE, THIRD_PARTY_NOTICES.md, .gitignore
+├── README.md, README_CN.md, FOSCA.png, CITATION.cff, LICENSE, THIRD_PARTY_NOTICES.md, .gitignore
 ├── setup.m                                   # Configure MATLAB search paths
 ├── demo.m                                    # Zero-dependency synthetic feature-selection demo
 ├── A_main.m                                  # Main experiment driver with split persistence & CSV export
