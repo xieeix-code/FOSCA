@@ -27,6 +27,14 @@ FOSCA extends the Sine–Cosine Algorithm (SCA) for wrapper-based feature select
 
 <img src="figure/Graphical_Abstract.png" style="zoom:100%;" alt="Graphical_Abstract.png" />
 
+
+
+* #### Performance–sparsity Pareto fronts across 14 datasets.
+
+<img src="figure/Performance--Sparsity Pareto Fronts across 14 Datasets.png" style="zoom:100%;" alt="Performance--Sparsity Pareto Fronts across 14 Datasets.png" />
+
+
+
 - **Runtime comparison heatmap and average runtime summary** across 14 datasets (`DS1`–`DS14`) for FOSCA, its ablation variants, and 15 baseline algorithms (FOSCA ranks 8th fastest with `1.53×` geometric mean relative time and `379.5` arithmetic mean runtime):
 
 <img src="figure/timearray_runtime_heatmap_average_combined.png" style="zoom:100%;" alt="timearray_runtime_heatmap_average_combined.png" />
@@ -147,7 +155,7 @@ addpath(fullfile(pwd, 'tests')), verify_fosca_release
    ```matlab
    % Default paper configuration on datasets/local/
    rep = A_main();
-
+   
    % Example custom fractional-order batch isolated in its own output folder
    cfg = struct('alpha', 0.75, 'batchId', 'fosca_a075_fe10000_r30');
    rep75 = A_main(cfg);
