@@ -1,0 +1,15 @@
+dataset_id,dataset_name,file_name,features,samples,classes,file_bytes,sha256,source_family,source_note
+DS1,A_Vehicle,A_Vehicle.xlsx,18,846,4,69987,1f9f98b63beba2ef2ec6be71554d95fd68e56bd826b950708b9117089910d40a,UCI,UCI Machine Learning Repository (Statlog Vehicle Silhouettes)
+DS2,C_GermanCredit,C_GermanCredit.xlsx,20,1000,2,67558,c0e6238017ed13eda00764e13d06fdfa9ca44780b7624ef0c5013380e5cba154,UCI,UCI Machine Learning Repository (Statlog German Credit numeric)
+DS3,B_WallRobot,B_WallRobot.xlsx,24,5456,4,697875,160dca2cc40727a58cb9d8d36da8bfc2bd199dd66a601e19b5ef02e1283a4a0b,UCI,UCI Machine Learning Repository (Wall-Following Robot Navigation 24 sensors)
+DS4,D_Ionosphere,D_Ionosphere.xlsx,34,351,2,74899,707e2f01c72ba01df236c77b02feaff57b7631ec8af1ee0ace927f98bb888d73,UCI,UCI Machine Learning Repository (Ionosphere)
+DS5,E_Promoters,E_Promoters.xlsx,57,106,2,19185,c86e4aeeb535e7365009b14eab9b85cad4ac81d969528d5bdd5f78ceb18f7b72,UCI,UCI Machine Learning Repository (Molecular Biology Promoter Gene Sequences encoded numerically)
+DS6,G_MUSK1,G_MUSK1.xlsx,166,476,2,344980,9f84db163aa2ac523abf149dc3659c606ef5f441bb395668fc1c7a7ff4dcbe22,UCI,UCI Machine Learning Repository (Musk Version 1)
+DS7,K_Isolet,K_Isolet.xlsx,617,1560,26,5776444,085a282ceca13ad04009b35c24e3f8da2bf34ba58c148941c715b998b5e9f596,UCI,UCI Machine Learning Repository (ISOLET subset 1560 samples)
+DS8,ORL,ORL.xlsx,1024,400,40,1742615,0117327810666f6d3748e2b2309be1cf461163d6662c89c5059df3f6a05db1c7,ASU/scikit-feature,Converted from ORL.mat (X and Y fields) to standardized XLSX table
+DS9,M_Colon,M_Colon.xlsx,2000,62,2,375431,95bac9130cb361d21e6f858b52684b1ac38d6f4d4808c4a6c472165865dcfe1d,Microarray/ASU-style,Colon cancer microarray benchmark (2000 features x 62 samples; upstream snapshot unverified beyond SHA-256)
+DS10,warpPIE10P,warpPIE10P.xlsx,2420,210,10,2084033,df8f5e1be5ee0394b1573062c9dc91fcaf6155437f8ae359af67378350a48401,ASU/scikit-feature,Converted from warpPIE10P.mat (X and Y fields) to standardized XLSX table
+DS11,GLIOMA,GLIOMA.xlsx,4434,50,4,2391812,e2e6f12f5f2b6a249027a593ccf51eb6dbd0eeb79c650b75b40bb01b8054b77f,ASU/scikit-feature,Converted from GLIOMA.mat (X and Y fields) to standardized XLSX table
+DS12,TOX-171,TOX-171.xlsx,5748,171,4,7206428,d89b86bbd2c70608f0e7a06139fbc90ac5ac523051d5f367e9b031054555326b,ASU/scikit-feature,Converted from TOX-171.mat (X and Y fields) to standardized XLSX table
+DS13,O_Leukemia,O_Leukemia.xlsx,7070,72,2,1555228,e4383f700c07798ebacd0380fbf3cc3d1eb2ef66280ede759a5aeeafba0f4e02,Microarray/ASU-style,Leukemia microarray benchmark (7070 features x 72 samples; upstream snapshot unverified beyond SHA-256)
+DS14,ALLAML,ALLAML.xlsx,7129,72,2,4443821,e6d03eb01d85e97ec628c78ed968b0610803fff491a583a5221ffb074770fa6c,ASU/scikit-feature,Converted from ALLAML.mat (X and Y fields) to standardized XLSX table
