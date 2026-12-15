@@ -19,55 +19,60 @@ FOSCA 在显式函数评价次数（FE）预算下对正余弦算法（SCA）进
 - **$\alpha$ 耦合非线性衰减因子**：通过 $r_1(\tau, \alpha) = 2(1 - \tau)^{1/\alpha}$（其中 $\tau = \mathrm{FE} / \mathrm{FE}_{\max}$）控制搜索振幅衰减。
 - **个体贪婪接收与确定性子集映射**：仅在候选解适应度更优时更新个体，并通过严格阈值（$x_j > 0.5$）与空集最大值修复策略将连续解映射为二值特征子集。
 
-<img src="figure/A%20Visualization.png" style="zoom:100%;" alt="A Visualization.png" />
-
-**FOSCA 核心机制可视化**：展示三项分数阶短记忆重构、按适应度加权的动态精英中心引导，以及 $\alpha$ 耦合非线性振幅衰减（$r_1^t = 2(1-\tau)^{1/\alpha}$）的几何更新过程。
-
----
-
-<img src="figure/Flowchart.png" style="zoom:100%;" alt="Flowchart.png" />
-
-**FOSCA 算法流程图**：呈现显式函数评价次数预算（$\mathrm{FE} < \mathrm{FE}_{\max}$）下的完整迭代流程，涵盖记忆位置重构、动态引导融合、边界处理、二值映射与贪婪接收更新。
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <b>FOSCA 核心机制可视化</b>：展示三项分数阶短记忆重构、按适应度加权的动态精英中心引导，以及 &alpha; 耦合非线性振幅衰减的几何更新过程。
+      <br /><br />
+      <img src="figure/A%20Visualization.png" width="100%" style="zoom:100%;" alt="A Visualization.png" />
+    </td>
+    <td align="center" valign="top" width="50%">
+      <b>FOSCA 算法流程图</b>：呈现显式函数评价次数预算（FE &lt; FE<sub>max</sub>）下的完整迭代流程，涵盖记忆位置重构、动态引导融合、边界处理、二值映射与贪婪接收更新。
+      <br /><br />
+      <img src="figure/Flowchart.png" width="100%" style="zoom:100%;" alt="Flowchart.png" />
+    </td>
+  </tr>
+</table>
 
 ## 主要实验结果
 
 ### 主图展示
 
-<img src="figure/Graphical_Abstract.png" style="zoom:100%;" alt="Graphical_Abstract.png" />
-
 **论文图形摘要（Graphical Abstract）**：汇总 FOSCA 伪代码、多指标雷达图、Friedman 排名、消融增益热图、性能–稀疏度帕累托前沿、Wilcoxon 秩和检验结果、F1 分数分布以及 14 个数据集（`DS1`–`DS14`）上的归一化综合热图。
 
----
+<img src="figure/Graphical_Abstract.png" style="zoom:100%;" alt="Graphical_Abstract.png" />
 
-<img src="figure/Performance--Sparsity%20Pareto%20Fronts%20across%2014%20Datasets.png" style="zoom:100%;" alt="Performance--Sparsity Pareto Fronts across 14 Datasets.png" />
+---
 
 **14 个基准数据集上的性能–稀疏度帕累托前沿**：展示 FOSCA、消融变体与 15 种对比算法在 Accuracy、F1-score、Recall 与 Precision 四项指标及平均特征选择比例上的权衡表现。
 
+<img src="figure/Performance--Sparsity%20Pareto%20Fronts%20across%2014%20Datasets.png" style="zoom:100%;" alt="Performance--Sparsity Pareto Fronts across 14 Datasets.png" />
+
 ---
 
-<img src="figure/timearray_runtime_heatmap_average_combined.png" style="zoom:100%;" alt="timearray_runtime_heatmap_average_combined.png" />
-
 **运行时间对比热图与平均耗时汇总**：展示 FOSCA、消融变体与 15 种对比算法在 14 个数据集上的运行耗时（FOSCA 几何平均相对耗时 `1.53×`，算术平均耗时 `379.5`，在 20 个算法/变体中排第 8 快）。
+
+<img src="figure/timearray_runtime_heatmap_average_combined.png" style="zoom:100%;" alt="timearray_runtime_heatmap_average_combined.png" />
 
 ---
 
 ### 主表展示
 
-<img src="figure/Table_01_p14.png" style="zoom:100%;" alt="Table_01_p14.png" />
-
 **Table 1 — 14 个基准数据集基本信息**：列出 `Data 1`–`Data 14`（`DS1`–`DS14`）的特征维度（18 至 7,129 维）、样本数与类别数。
 
----
+<img src="figure/Table_01_p14.png" style="zoom:100%;" alt="Table_01_p14.png" />
 
-<img src="figure/Table_02_p15.png" style="zoom:100%;" alt="Table_02_p15.png" />
+---
 
 **Table 2 — 分类准确率（Accuracy）对比结果**：展示 FOSCA 与 15 种对比算法在 `DS1`–`DS14` 上的均值（`Avg.`）与标准差（`Std`）。
 
+<img src="figure/Table_02_p15.png" style="zoom:100%;" alt="Table_02_p15.png" />
+
 ---
 
-<img src="figure/Table_03_p15.png" style="zoom:100%;" alt="Table_03_p15.png" />
-
 **Table 3 — F1 分数（F1-score）对比结果**：展示 FOSCA 与 15 种对比算法在 `DS1`–`DS14` 上的均值（`Avg.`）与标准差（`Std`）。
+
+<img src="figure/Table_03_p15.png" style="zoom:100%;" alt="Table_03_p15.png" />
 
 ## 仓库结构
 
