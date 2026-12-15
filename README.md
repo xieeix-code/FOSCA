@@ -19,35 +19,55 @@ FOSCA extends the Sine–Cosine Algorithm (SCA) for wrapper-based feature select
 - **$\alpha$-coupled nonlinear decay schedule**: drives the search amplitude via $r_1(\tau, \alpha) = 2(1 - \tau)^{1/\alpha}$ where $\tau = \mathrm{FE} / \mathrm{FE}_{\max}$.
 - **Greedy individual acceptance and deterministic subset mapping**: retains improved candidate solutions per individual and maps continuous vectors to binary feature subsets via strict thresholding ($x_j > 0.5$) with argmax repair for empty subsets.
 
+<img src="figure/A%20Visualization.png" style="zoom:100%;" alt="A Visualization.png" />
+
+**FOSCA mechanism visualization**: illustrates three-term fractional short-memory reconstruction, rank-weighted dynamic elite-center guidance, and $\alpha$-coupled nonlinear amplitude decay ($r_1^t = 2(1-\tau)^{1/\alpha}$).
+
+---
+
+<img src="figure/Flowchart.png" style="zoom:100%;" alt="Flowchart.png" />
+
+**FOSCA algorithm flowchart**: full execution pipeline under an explicit function-evaluation budget ($\mathrm{FE} < \mathrm{FE}_{\max}$), including memory reconstruction, dynamic guide blending, boundary handling, binary thresholding, and greedy update.
+
 ## Main Experimental Results
 
 ### Main Figures
 
-- **Graphical abstract** summarizing FOSCA pseudo-code, multi-metric radar charts, Friedman rankings, ablation gains, performance–sparsity Pareto fronts, Wilcoxon rank-sum outcomes, F1-score distributions, and normalized heatmaps across 14 datasets (`DS1`–`DS14`):
-
 <img src="figure/Graphical_Abstract.png" style="zoom:100%;" alt="Graphical_Abstract.png" />
 
+**Graphical abstract**: summarizes FOSCA pseudo-code, multi-metric radar charts, Friedman rankings, ablation gains, performance–sparsity Pareto fronts, Wilcoxon rank-sum outcomes, F1-score distributions, and normalized heatmaps across 14 datasets (`DS1`–`DS14`).
 
+---
 
-* #### Performance–sparsity Pareto fronts across 14 datasets.
+<img src="figure/Performance--Sparsity%20Pareto%20Fronts%20across%2014%20Datasets.png" style="zoom:100%;" alt="Performance--Sparsity Pareto Fronts across 14 Datasets.png" />
 
-<img src="figure/Performance--Sparsity Pareto Fronts across 14 Datasets.png" style="zoom:100%;" alt="Performance--Sparsity Pareto Fronts across 14 Datasets.png" />
+**Performance–sparsity Pareto fronts across 14 datasets**: compares Accuracy, F1-score, Recall, and Precision against mean selected feature ratio across `DS1`–`DS14` for FOSCA, its ablation variants, and 15 baseline algorithms.
 
-
-
-- **Runtime comparison heatmap and average runtime summary** across 14 datasets (`DS1`–`DS14`) for FOSCA, its ablation variants, and 15 baseline algorithms (FOSCA ranks 8th fastest with `1.53×` geometric mean relative time and `379.5` arithmetic mean runtime):
+---
 
 <img src="figure/timearray_runtime_heatmap_average_combined.png" style="zoom:100%;" alt="timearray_runtime_heatmap_average_combined.png" />
 
+**Runtime comparison heatmap and average runtime summary**: compares FOSCA, its ablation variants, and 15 baseline algorithms across `DS1`–`DS14` (FOSCA ranks 8th fastest with `1.53×` geometric mean relative time and `379.5` arithmetic mean runtime).
+
+---
+
 ### Main Tables
 
-- **Table 2 — Classification accuracy comparison** of FOSCA and 15 baseline algorithms across `DS1`–`DS14`:
+<img src="figure/Table_01_p14.png" style="zoom:100%;" alt="Table_01_p14.png" />
+
+**Table 1 — Details of the 14 benchmark datasets**: feature dimensions (18 to 7,129), sample counts, and class numbers for `Data 1`–`Data 14` (`DS1`–`DS14`).
+
+---
 
 <img src="figure/Table_02_p15.png" style="zoom:100%;" alt="Table_02_p15.png" />
 
-- **Table 3 — F1-score comparison** of FOSCA and 15 baseline algorithms across `DS1`–`DS14`:
+**Table 2 — Classification accuracy comparison**: average accuracy (`Avg.`) and standard deviation (`Std`) of FOSCA and 15 baseline algorithms across `DS1`–`DS14`.
+
+---
 
 <img src="figure/Table_03_p15.png" style="zoom:100%;" alt="Table_03_p15.png" />
+
+**Table 3 — F1-score comparison**: average F1-score (`Avg.`) and standard deviation (`Std`) of FOSCA and 15 baseline algorithms across `DS1`–`DS14`.
 
 ## Repository Layout
 
